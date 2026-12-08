@@ -37,7 +37,7 @@ tr:nth-child(even) td{background:#fafbfc}
 <body>
 <main class="container">
 <header>
-<div class="eyebrow">Research Proposal &amp; Falsification Protocol &middot; Revised (v2)</div>
+<div class="eyebrow">Research Proposal &amp; Falsification Protocol &middot; Revised (v3)</div>
 <h1>Cross-Scale Validation of Interface-Engineered Graphene–hBN–Ferroelectric Photonic Memory</h1>
 </header>
 
@@ -57,7 +57,7 @@ tr:nth-child(even) td{background:#fafbfc}
 <ol>
 <li><strong>Thresholds are frozen before any run.</strong> All numeric pass/fail values are committed (timestamped repository commit) before simulations execute. Changing one afterward is logged as a protocol deviation, not an update.</li>
 <li><strong>Every input carries a provenance tag.</strong> <em>D</em> = demonstrated in a published device or measurement; <em>P</em> = projected or theoretical ceiling. A gate passed only on <em>P</em> inputs is reported as <strong>conditional pass</strong>, never as a pass. Demonstrated figures and ceilings are never paired or averaged.</li>
-<li><strong>Ferroelectric layer is a protocol parameter, not an assumption.</strong> The full protocol is run per candidate (e.g. doped HfO<sub>2</sub>-class film; sliding-ferroelectric hBN), each with its own variability model and integration route.</li>
+<li><strong>Ferroelectric layer is a protocol parameter, not an assumption.</strong> The full protocol is run per candidate (doped HfO<sub>2</sub>-class film; sliding-ferroelectric hBN; CuInP<sub>2</sub>S<sub>6</sub> (CIPS)-class van der Waals ferroelectric), each with its own variability model and integration route.</li>
 <li><strong>Requirements propagate downward before capabilities propagate upward.</strong> Gates 0–3 compute what each scale must deliver; capability is then checked against that requirement.</li>
 <li><strong>Attribution requires ablation.</strong> Each gate that claims a benefit of the engineered interface must beat the best single-ingredient control, not only the unengineered control.</li>
 </ol>
@@ -103,10 +103,10 @@ PHASE D: Closure
 <ul>
 <li><strong>Question:</strong> In a realistic Si or SiN waveguide geometry with metal–graphene contacts, how much of the figure of merit is channel-limited and therefore improvable by better transport?</li>
 <li><strong>Method:</strong> Eigenmode/FDTD for overlap and absorption; drift-diffusion with explicit contact resistance, using literature-parameterized graphene properties (not first-principles) and sweeping mobility from control to ceiling.</li>
-<li><strong>Output:</strong> Sensitivity of insertion loss, extinction ratio, V<sub>&pi;</sub>L, E<sub>bit</sub>, and RC bandwidth to channel mobility; the mobility above which returns vanish.</li>
-<li><strong>Proposed pass threshold:</strong> sweeping across the achievable mobility range moves V<sub>&pi;</sub>L or insertion loss by &ge; 30% against the best control.</li>
+<li><strong>Output:</strong> Sensitivity of insertion loss, extinction ratio, V<sub>&pi;</sub>L, E<sub>bit</sub>, and RC bandwidth to channel mobility; the mobility above which returns vanish; and the transmission-versus-polarization transfer curve, with its nonlinearity and up/down asymmetry.</li>
+<li><strong>Proposed pass threshold:</strong> sweeping across the achievable mobility range moves V<sub>&pi;</sub>L or insertion loss by &ge; 30% against the best control, <em>and</em> the transfer curve meets a pre-stated linearity and symmetry bound (e.g. maximum deviation from a monotonic target mapping, tolerance set by the Gate 4 network). A large modulation depth with an uncompensable transfer curve does not pass.</li>
 </ul>
-<div class="failure-condition"><span class="failure-label">Failure (Terminate material program):</span> If contact or overlap limits dominate, further transport improvement is irrelevant. Redesign contacts or slot coupling before any material synthesis.</div>
+<div class="failure-condition"><span class="failure-label">Failure (Terminate material program):</span> If contact or overlap limits dominate, further transport improvement is irrelevant. Redesign contacts or slot coupling before any material synthesis. A linearity or symmetry failure alone is reclassified as a Gate 3/4 requirement (what polarization control must deliver), not a termination.</div>
 </article>
 
 <article class="stage-card">
@@ -114,7 +114,7 @@ PHASE D: Closure
 <ul>
 <li><strong>Question:</strong> Does the interface deliver the momentum relaxation time Gate 1 requires, with residual telecom absorption actually sensitive to it?</li>
 <li><strong>Method:</strong> Kubo/Drude optical conductivity at 1550 nm from literature-parameterized scattering channels (impurity, remote-phonon, substrate); Monte Carlo propagation of parameter uncertainty. First-principles calculations (e.g. band offsets, charge transfer) are used only where they constrain a parameter the literature cannot.</li>
-<li><strong>Output:</strong> Required &tau;; achievable &tau; with interval and provenance tag; Drude loss in the transparent state; Pauli-blocking contrast.</li>
+<li><strong>Output:</strong> Required &tau;; achievable &tau; with interval and provenance tag; Drude loss in the transparent state; Pauli-blocking contrast; and the doping-to-transmission mapping that feeds Gate 1's linearity requirement.</li>
 <li><strong>Proposed pass threshold:</strong> achievable &tau; interval lies above required &tau; at &ge; 95% probability, and modulation contrast does not degrade.</li>
 </ul>
 <div class="failure-condition"><span class="failure-label">Failure (Redirect):</span> If absorption is dominated by channels insensitive to &tau; (substrate or phonon), the interface advantage is optically irrelevant. Shift to mode confinement or multilayer stacks.</div>
@@ -125,7 +125,7 @@ PHASE D: Closure
 <ul>
 <li><strong>Question:</strong> Does the engineered interface reach the trap density, band alignment, and polarization stability needed to deliver Gate 2's &tau; and the target retention?</li>
 <li><strong>Method:</strong> Back-propagate Gate 2 to a required D<sub>it</sub> and depolarization-field limit; compare to published measurements for each candidate ferroelectric and integration route. Atomistic calculations may bound band offsets and charge transfer but are not used to claim a D<sub>it</sub> value.</li>
-<li><strong>Output:</strong> Required vs. reported D<sub>it</sub>, remnant polarization, retention, with <em>D</em>/<em>P</em> tags.</li>
+<li><strong>Output:</strong> Required vs. reported D<sub>it</sub>, remnant polarization, retention, and polarization-state linearity and symmetry, with <em>D</em>/<em>P</em> tags. Reported values must be at the intended operating temperature; for CIPS-class candidates, check how interfacial remote doping and temperature affect the polarization and the transfer curve.</li>
 <li><strong>Proposed pass threshold:</strong> reported (<em>D</em>) values meet the requirement; <em>P</em>-only evidence yields conditional pass.</li>
 </ul>
 <div class="failure-condition"><span class="failure-label">Failure (Terminate):</span> If interface differences fall within control variance, or the required D<sub>it</sub> has no published precedent, the interface engineering has no demonstrated basis.</div>
@@ -135,8 +135,9 @@ PHASE D: Closure
 <div class="stage-header"><h3>Gate 4: Disorder, Endurance &amp; Memory Resolution</h3><span class="gate-badge">Multi-bit survival</span></div>
 <ul>
 <li><strong>Injected variation:</strong> grain boundaries, ferroelectric domain nonuniformity, charge puddles, transfer residues, hBN thickness fluctuation, plus cycling drift and retention loss. Variance models are per integration route, not generic.</li>
-<li><strong>Output:</strong> State SNR, device-to-device and cycle-to-cycle variance, ENOB, with correlated perturbations sampled jointly (covariance matrix verified positive-definite).</li>
-<li><strong>Proposed pass threshold:</strong> ENOB at or above the smallest value that keeps a target network's accuracy drop within a pre-stated tolerance under noise injection, and never below 3 bits, at 95% across the sampled device population.</li>
+<li><strong>Drift model:</strong> beyond static disorder, include time-correlated error: polarization relaxation, trapped-charge and adsorbate-induced baseline drift, modeled as correlated noise (e.g. 1/f-type or measured relaxation curves) with recalibration interval as a parameter.</li>
+<li><strong>Output:</strong> State SNR, device-to-device and cycle-to-cycle variance, drift versus time, ENOB (including after drift between recalibrations), with correlated perturbations sampled jointly (covariance matrix verified positive-definite).</li>
+<li><strong>Proposed pass threshold:</strong> ENOB at or above the smallest value that keeps a target network's accuracy drop within a pre-stated tolerance under noise injection, and never below 3 bits, at 95% across the sampled device population <em>over the stated recalibration interval</em>, with weight-update linearity and symmetry within the bound set at Gate 1.</li>
 </ul>
 <div class="failure-condition"><span class="failure-label">Failure (Reclassify):</span> Below threshold, reclassify the cell as binary or error-corrected memory and re-run Gate 5 under those constraints. The analog-weight claim is withdrawn.</div>
 </article>
@@ -180,7 +181,14 @@ PHASE D: Closure
 </section>
 
 <section>
-<h2>Changes from v1</h2>
+<h2>Changes from v2</h2>
+<ul>
+<li>Added a CIPS-class van der Waals ferroelectric as a third candidate.</li>
+<li>Added a transfer-curve linearity and symmetry criterion at Gate 1, passed down to Gates 3 and 4.</li>
+<li>Added operating-temperature and interfacial-doping checks for Gate 3.</li>
+<li>Added a time-correlated drift model and recalibration interval to Gate 4.</li>
+</ul>
+<h3 style="margin-top:1.5rem">Changes from v1</h3>
 <ul>
 <li>Added Gate 0 (system overhead floor) and moved the contact/overlap bound ahead of material and interface work.</li>
 <li>Converted gate conditions to frozen numeric thresholds with a provenance tag, and defined conditional pass.</li>
