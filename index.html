@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cross-Scale Validation of Interface-Engineered Graphene–hBN–Ferroelectric Photonic Memory (Revised Protocol)</title>
+<style>
+:root{--bg:#f8fafc;--surface:#fff;--text:#0f172a;--muted:#475569;--border:#e2e8f0;--accent:#0f4c81;--accent-soft:#eff6ff;--gate-bg:#f1f5f9;--code-bg:#0f172a;--code-text:#e2e8f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;color:var(--text);background:var(--bg)}
+.container{max-width:900px;margin:2.5rem auto;padding:2.5rem;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+header{border-bottom:2px solid var(--border);padding-bottom:1.5rem;margin-bottom:2rem}
+.eyebrow{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.5rem}
+h1{font-size:1.9rem;line-height:1.25;margin:0}
+h2{font-size:1.35rem;margin:2.25rem 0 .75rem;padding-bottom:.35rem;border-bottom:1px solid var(--border)}
+h3{font-size:1.15rem;margin:0;color:var(--accent)}
+p{margin:0 0 1rem}
+ul,ol{margin:0 0 1.1rem;padding-left:1.5rem}
+li{margin-bottom:.4rem}
+blockquote{margin:1.25rem 0;padding:1rem 1.25rem;background:var(--accent-soft);border-left:4px solid var(--accent);border-radius:0 6px 6px 0;font-weight:500}
+.pipeline{background:var(--code-bg);color:var(--code-text);padding:1.25rem 1.5rem;border-radius:8px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88rem;line-height:1.5;overflow-x:auto;margin:1.25rem 0}
+.stage-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.25rem 1.5rem;margin-bottom:1.25rem}
+.stage-header{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
+.gate-badge{display:inline-block;font-size:.78rem;font-weight:600;background:var(--gate-bg);color:var(--muted);padding:.2rem .6rem;border-radius:999px;border:1px solid var(--border)}
+.failure-condition{margin-top:.75rem;padding:.65rem .9rem;background:#fef2f2;border-left:3px solid #dc2626;border-radius:0 4px 4px 0;font-size:.95rem}
+.failure-label{font-weight:700;color:#991b1b}
+.note{margin:1.25rem 0;padding:.8rem 1rem;background:#fffbeb;border-left:3px solid #d97706;border-radius:0 4px 4px 0;font-size:.95rem}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.92rem}
+th,td{text-align:left;padding:.7rem .85rem;border:1px solid var(--border);vertical-align:top}
+th{background:var(--gate-bg);font-weight:600}
+tr:nth-child(even) td{background:#fafbfc}
+@media(max-width:640px){.container{margin:0;padding:1.25rem;border-radius:0;border:none}h1{font-size:1.5rem}}
+@media print{body{background:#fff}.container{margin:0;padding:0;border:none;box-shadow:none;max-width:100%}.stage-card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="container">
+<header>
+<div class="eyebrow">Research Proposal &amp; Falsification Protocol &middot; Revised (v2)</div>
+<h1>Cross-Scale Validation of Interface-Engineered Graphene–hBN–Ferroelectric Photonic Memory</h1>
+</header>
+
+<section>
+<h2>Core Hypothesis</h2>
+<p>Atomic-scale improvements in graphene–hBN–ferroelectric interfaces yield system-level advantages <strong>only if</strong> they remain statistically distinguishable across every translation boundary from interface to accelerator, and only if the system-level budget leaves room for a device-level gain to matter at all.</p>
+<p>The primary deliverable is a <strong>cross-scale requirement map</strong>: for each scale, the value the scale below must deliver for the scale above to benefit, compared with what the stack demonstrably or projectedly achieves.</p>
+</section>
+
+<section>
+<h2>Scientific Question</h2>
+<blockquote>Do interface-level reductions in scattering and switching voltage survive contact resistance, mode overlap, fabrication disorder, and peripheral overhead to produce a net, attributable reduction in photonic-accelerator energy per MAC, insertion loss, and bit error rate relative to PCM, TFLN, and digital CMOS baselines?</blockquote>
+</section>
+
+<section>
+<h2>Protocol Rules</h2>
+<ol>
+<li><strong>Thresholds are frozen before any run.</strong> All numeric pass/fail values are committed (timestamped repository commit) before simulations execute. Changing one afterward is logged as a protocol deviation, not an update.</li>
+<li><strong>Every input carries a provenance tag.</strong> <em>D</em> = demonstrated in a published device or measurement; <em>P</em> = projected or theoretical ceiling. A gate passed only on <em>P</em> inputs is reported as <strong>conditional pass</strong>, never as a pass. Demonstrated figures and ceilings are never paired or averaged.</li>
+<li><strong>Ferroelectric layer is a protocol parameter, not an assumption.</strong> The full protocol is run per candidate (e.g. doped HfO<sub>2</sub>-class film; sliding-ferroelectric hBN), each with its own variability model and integration route.</li>
+<li><strong>Requirements propagate downward before capabilities propagate upward.</strong> Gates 0–3 compute what each scale must deliver; capability is then checked against that requirement.</li>
+<li><strong>Attribution requires ablation.</strong> Each gate that claims a benefit of the engineered interface must beat the best single-ingredient control, not only the unengineered control.</li>
+</ol>
+</section>
+
+<section>
+<h2>Validation Architecture</h2>
+<p>Gates are ordered by cost-to-evaluate and likelihood of killing the program, not by physical scale. The cheap, likely-fatal checks run first.</p>
+<pre class="pipeline">PHASE A: Top-down bounds (cheap, high kill probability)
+  Gate 0: System overhead floor (Amdahl bound on device gain)
+  Gate 1: Device bound (contact resistance &amp; mode overlap)
+            |  requirement: how much channel improvement can be seen?
+            v
+PHASE B: Requirement-to-capability checks
+  Gate 2: Material sufficiency (required tau vs. achievable tau)
+  Gate 3: Interface sufficiency (required D_it, depolarization)
+            |
+            v
+PHASE C: Realism
+  Gate 4: Multi-bit survival under disorder, endurance, retention
+            |
+            v
+PHASE D: Closure
+  Gate 5: Net pJ/MAC &amp; BER vs. baselines, with ablation attribution</pre>
+</section>
+
+<section>
+<h2>Validation Gates</h2>
+
+<article class="stage-card">
+<div class="stage-header"><h3>Gate 0: System Overhead Floor</h3><span class="gate-badge">Top-down &middot; Amdahl bound</span></div>
+<ul>
+<li><strong>Question:</strong> Even with a perfect device, how much can system energy fall, given laser wall-plug efficiency, DAC/ADC, calibration, and regeneration?</li>
+<li><strong>Method:</strong> Analytical energy budget of a reference MVM mesh at stated N, using published peripheral figures (tagged <em>D</em>/<em>P</em>). Compute the device-attributable fraction <em>f</em> of baseline energy; maximum system gain is 1/(1 &minus; <em>f</em>).</li>
+<li><strong>Output:</strong> Upper bound on system gain from any device-level improvement, per baseline.</li>
+<li><strong>Proposed pass threshold:</strong> bound &ge; 2&times; against each baseline of interest.</li>
+</ul>
+<div class="failure-condition"><span class="failure-label">Failure (Redirect):</span> If the bound is below threshold, device optimization cannot solve the bottleneck. Redirect effort to peripheral co-design (DAC/ADC, optical fan-out) or reframe the claim as a loss/area advantage rather than an energy advantage.</div>
+</article>
+
+<article class="stage-card">
+<div class="stage-header"><h3>Gate 1: Device Bound</h3><span class="gate-badge">Contact resistance &amp; mode overlap</span></div>
+<ul>
+<li><strong>Question:</strong> In a realistic Si or SiN waveguide geometry with metal–graphene contacts, how much of the figure of merit is channel-limited and therefore improvable by better transport?</li>
+<li><strong>Method:</strong> Eigenmode/FDTD for overlap and absorption; drift-diffusion with explicit contact resistance, using literature-parameterized graphene properties (not first-principles) and sweeping mobility from control to ceiling.</li>
+<li><strong>Output:</strong> Sensitivity of insertion loss, extinction ratio, V<sub>&pi;</sub>L, E<sub>bit</sub>, and RC bandwidth to channel mobility; the mobility above which returns vanish.</li>
+<li><strong>Proposed pass threshold:</strong> sweeping across the achievable mobility range moves V<sub>&pi;</sub>L or insertion loss by &ge; 30% against the best control.</li>
+</ul>
+<div class="failure-condition"><span class="failure-label">Failure (Terminate material program):</span> If contact or overlap limits dominate, further transport improvement is irrelevant. Redesign contacts or slot coupling before any material synthesis.</div>
+</article>
+
+<article class="stage-card">
+<div class="stage-header"><h3>Gate 2: Material Sufficiency</h3><span class="gate-badge">Required &tau; vs. achievable &tau;</span></div>
+<ul>
+<li><strong>Question:</strong> Does the interface deliver the momentum relaxation time Gate 1 requires, with residual telecom absorption actually sensitive to it?</li>
+<li><strong>Method:</strong> Kubo/Drude optical conductivity at 1550 nm from literature-parameterized scattering channels (impurity, remote-phonon, substrate); Monte Carlo propagation of parameter uncertainty. First-principles calculations (e.g. band offsets, charge transfer) are used only where they constrain a parameter the literature cannot.</li>
+<li><strong>Output:</strong> Required &tau;; achievable &tau; with interval and provenance tag; Drude loss in the transparent state; Pauli-blocking contrast.</li>
+<li><strong>Proposed pass threshold:</strong> achievable &tau; interval lies above required &tau; at &ge; 95% probability, and modulation contrast does not degrade.</li>
+</ul>
+<div class="failure-condition"><span class="failure-label">Failure (Redirect):</span> If absorption is dominated by channels insensitive to &tau; (substrate or phonon), the interface advantage is optically irrelevant. Shift to mode confinement or multilayer stacks.</div>
+</article>
+
+<article class="stage-card">
+<div class="stage-header"><h3>Gate 3: Interface Sufficiency</h3><span class="gate-badge">Required D<sub>it</sub> &amp; depolarization</span></div>
+<ul>
+<li><strong>Question:</strong> Does the engineered interface reach the trap density, band alignment, and polarization stability needed to deliver Gate 2's &tau; and the target retention?</li>
+<li><strong>Method:</strong> Back-propagate Gate 2 to a required D<sub>it</sub> and depolarization-field limit; compare to published measurements for each candidate ferroelectric and integration route. Atomistic calculations may bound band offsets and charge transfer but are not used to claim a D<sub>it</sub> value.</li>
+<li><strong>Output:</strong> Required vs. reported D<sub>it</sub>, remnant polarization, retention, with <em>D</em>/<em>P</em> tags.</li>
+<li><strong>Proposed pass threshold:</strong> reported (<em>D</em>) values meet the requirement; <em>P</em>-only evidence yields conditional pass.</li>
+</ul>
+<div class="failure-condition"><span class="failure-label">Failure (Terminate):</span> If interface differences fall within control variance, or the required D<sub>it</sub> has no published precedent, the interface engineering has no demonstrated basis.</div>
+</article>
+
+<article class="stage-card">
+<div class="stage-header"><h3>Gate 4: Disorder, Endurance &amp; Memory Resolution</h3><span class="gate-badge">Multi-bit survival</span></div>
+<ul>
+<li><strong>Injected variation:</strong> grain boundaries, ferroelectric domain nonuniformity, charge puddles, transfer residues, hBN thickness fluctuation, plus cycling drift and retention loss. Variance models are per integration route, not generic.</li>
+<li><strong>Output:</strong> State SNR, device-to-device and cycle-to-cycle variance, ENOB, with correlated perturbations sampled jointly (covariance matrix verified positive-definite).</li>
+<li><strong>Proposed pass threshold:</strong> ENOB at or above the smallest value that keeps a target network's accuracy drop within a pre-stated tolerance under noise injection, and never below 3 bits, at 95% across the sampled device population.</li>
+</ul>
+<div class="failure-condition"><span class="failure-label">Failure (Reclassify):</span> Below threshold, reclassify the cell as binary or error-corrected memory and re-run Gate 5 under those constraints. The analog-weight claim is withdrawn.</div>
+</article>
+
+<article class="stage-card">
+<div class="stage-header"><h3>Gate 5: System Closure &amp; Attribution</h3><span class="gate-badge">Net pJ/MAC &amp; BER</span></div>
+<ul>
+<li><strong>Method:</strong> Full mesh simulation with link budget, regeneration, ferroelectric write energy, laser wall-plug, DAC/ADC, and calibration power; all baselines (PCM, TFLN, digital CMOS) accounted identically.</li>
+<li><strong>Ablation:</strong> four configurations: oxide-gated control (A0), hBN only (A1), ferroelectric only (A2), full stack (A3).</li>
+<li><strong>Output:</strong> pJ/MAC, TOPS/mm<sup>2</sup>, network depth before regeneration, end-to-end BER, with intervals.</li>
+<li><strong>Proposed pass threshold:</strong> A3 beats the best baseline by &ge; 2&times; on pJ/MAC at stated N, meets the stated BER, and beats the better of A1/A2 by a pre-stated margin.</li>
+</ul>
+<div class="failure-condition"><span class="failure-label">Failure (Reject):</span> If A3 does not beat the best single-ingredient control, the gain is not attributable to the interface engineering. If it does not beat baselines, architectural relevance is rejected.</div>
+</article>
+
+<div class="note"><strong>Threshold calibration.</strong> The numeric values above (2&times;, 30%, 95%, 3 bits) are proposed defaults, not derived results. Each should be calibrated against the literature and the target workload, then frozen under Protocol Rule 1 before any gate is run.</div>
+</section>
+
+<section>
+<h2>Diagnostic Localization Matrix</h2>
+<p>Gate outcomes narrow the likely failure mechanism. Because mechanisms can interact, the final stage includes a variance-based sensitivity analysis (e.g. Sobol indices) to test whether a failure is attributable to one scale or to a joint effect.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Outcome</th><th>Likely mechanism</th><th>Implication</th></tr></thead>
+<tbody>
+<tr><td><strong>Fail 0</strong></td><td>Peripheral overhead caps any device gain</td><td>Co-design DAC/ADC or optical fan-out; reframe the claim</td></tr>
+<tr><td><strong>Pass 0, Fail 1</strong></td><td>Contacts or mode overlap dominate</td><td>Redesign contact geometry or slot coupling before material work</td></tr>
+<tr><td><strong>Pass 1, Fail 2</strong></td><td>Scattering gains do not reduce telecom absorption</td><td>Shift to mode confinement or multilayer stacks</td></tr>
+<tr><td><strong>Pass 2, Fail 3</strong></td><td>Interface cannot reach the required trap and polarization targets</td><td>Change ferroelectric or integration route; re-score candidates</td></tr>
+<tr><td><strong>Pass 3, Fail 4</strong></td><td>Disorder or endurance destroys analog resolution</td><td>Pivot to binary or error-corrected arrays</td></tr>
+<tr><td><strong>Pass 4, Fail 5</strong></td><td>Closure or attribution fails</td><td>Re-examine accounting; if attribution fails, gain is not due to the interface</td></tr>
+<tr><td><strong>Non-adjacent or conditional</strong></td><td>Interaction effects or <em>P</em>-only evidence</td><td>Report as conditional; prioritize measurement of the <em>P</em> inputs</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section>
+<h2>Primary Deliverable</h2>
+<p>A <strong>Cross-Scale Requirement Map</strong> and open-source pipeline: per candidate ferroelectric, the requirement each scale places on the one below, the evidence (tagged <em>D</em>/<em>P</em>) against it, the sensitivity of the system result to each scale, and quantitative kill criteria. A negative result at any gate is a complete, publishable outcome.</p>
+</section>
+
+<section>
+<h2>Changes from v1</h2>
+<ul>
+<li>Added Gate 0 (system overhead floor) and moved the contact/overlap bound ahead of material and interface work.</li>
+<li>Converted gate conditions to frozen numeric thresholds with a provenance tag, and defined conditional pass.</li>
+<li>Replaced first-principles claims for D<sub>it</sub> and quasiparticle transport with literature-parameterized models and requirement back-propagation.</li>
+<li>Made the ferroelectric a per-candidate parameter and added route-specific variability.</li>
+<li>Added ablation controls (A0&ndash;A3) and unified failure semantics (Terminate, Redirect, Reclassify, Reject).</li>
+<li>Weakened the localization claim, added interaction analysis, and added endurance and retention to Gate 4.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>
