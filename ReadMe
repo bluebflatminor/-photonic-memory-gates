@@ -1,0 +1,71 @@
+# Cross-Scale Validation of Graphene–hBN–Ferroelectric Photonic Memory
+
+A pre-registered falsification protocol and open pipeline for testing whether interface-level gains in graphene–hBN–ferroelectric stacks survive all the way to photonic AI-accelerator energy per MAC.
+
+**Protocol (HTML):** [`cross-scale-validation-v2.html`](cross-scale-validation-v2.html) · **Live page:** [insert URL]
+
+## Why this exists
+
+Many AI accelerators spend a large share of their energy moving weights between memory and compute. Non-volatile ferroelectric cells in a photonic matrix-multiply mesh could keep weights where the compute happens. Whether an atomic-scale interface improvement survives contacts, fabrication disorder, and peripheral overhead is an open question. This repo tests it as a chain of gates, cheapest and most likely fatal first, and treats a negative result at any gate as a complete outcome.
+
+## The gates
+
+| Gate | Question | Tooling (planned) |
+|---|---|---|
+| 0 | System overhead floor: how much can any device gain move system energy? | Spreadsheet / Python budget |
+| 1 | Do contact resistance and mode overlap leave channel transport visible? | Meep or other FDTD/EME, drift-diffusion |
+| 2 | Is the achievable scattering time ≥ the required one? | Python Drude/Kubo, Monte Carlo |
+| 3 | Do reported trap density and polarization stability meet the requirement? | Literature table (demonstrated vs. projected) |
+| 4 | Do multi-bit states survive disorder, endurance, retention? | NumPy Monte Carlo + PyTorch noise injection |
+| 5 | Net pJ/MAC and BER vs. PCM, TFLN, digital CMOS, with ablation | Mesh simulation, shared energy accounting |
+
+Optional quantum steps (not required to run the protocol): a small-cluster quantum-chemistry cross-check of a decisive correlated defect state (Gate 3), and NV-center magnetometry to measure disorder statistics (Gate 4).
+
+## Protocol rules
+
+1. **Thresholds are frozen before any run.** Commit them first; later changes are logged as deviations.
+2. **Every input is tagged** *demonstrated* (D) or *projected* (P). A gate passed only on P inputs is a conditional pass.
+3. **The ferroelectric is a parameter.** Run the full protocol per candidate.
+4. **Requirements propagate downward before capabilities propagate upward.**
+5. **Attribution requires ablation** against oxide-gated, hBN-only, and ferroelectric-only controls.
+
+All numeric thresholds in the protocol are proposed defaults to be calibrated before freezing.
+
+## Repository layout
+
+```
+.
+├── README.md
+├── cross-scale-validation-v2.html   # the protocol
+├── thresholds/                      # frozen pass/fail values (commit before runs)
+├── inputs/                          # parameter tables with D/P provenance tags
+├── gate0_overhead/
+├── gate1_device/
+├── gate2_material/
+├── gate3_interface/
+├── gate4_disorder/
+├── gate5_system/
+└── results/                         # per-candidate outputs and requirement map
+```
+
+Folders are created as each gate is implemented.
+
+## Status
+
+| Item | State |
+|---|---|
+| Protocol document | Drafted (v2) |
+| Threshold calibration | Not started |
+| Gates 0–5 code | Not started |
+
+## Contributing
+
+Challenges to thresholds, parameter sources, and gate design are welcome via issues. Please cite sources for any parameter and tag it D or P. Corrections that show a gate cannot fail, or fails for the wrong reason, are especially useful.
+
+## License
+
+[Choose a license]
+
+## Citation
+
+[Add citation details when a DOI or release exists]
