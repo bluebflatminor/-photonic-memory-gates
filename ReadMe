@@ -2,7 +2,7 @@
 
 A pre-registered falsification protocol and open pipeline for testing whether interface-level gains in graphene–hBN–ferroelectric stacks survive all the way to photonic AI-accelerator energy per MAC.
 
-**Protocol (HTML):** [`cross-scale-validation-v2.html`](cross-scale-validation-v2.html) · **Live page:** [insert URL]
+**Protocol (HTML):** [`cross-scale-validation-v3.html`](cross-scale-validation-v3.html) · **Live page:** [insert URL]
 
 ## Why this exists
 
@@ -36,7 +36,7 @@ All numeric thresholds in the protocol are proposed defaults to be calibrated be
 ```
 .
 ├── README.md
-├── cross-scale-validation-v2.html   # the protocol
+├── cross-scale-validation-v3.html   # the protocol
 ├── thresholds/                      # frozen pass/fail values (commit before runs)
 ├── inputs/                          # parameter tables with D/P provenance tags
 ├── gate0_overhead/
@@ -54,7 +54,7 @@ Folders are created as each gate is implemented.
 
 | Item | State |
 |---|---|
-| Protocol document | Drafted (v2) |
+| Protocol document | Drafted (v3) |
 | Threshold calibration | Not started |
 | Gates 0–5 code | Not started |
 
